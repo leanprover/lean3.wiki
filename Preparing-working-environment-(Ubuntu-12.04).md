@@ -1,5 +1,3 @@
-Execute the following commands
-
 ### Install basic packages
 
      sudo apt-get install git
