@@ -1,6 +1,6 @@
 Execute the following commands
 
-- Install basic packages
+### Install basic packages
 
      sudo apt-get install git
      sudo apt-get install libgmp-dev
@@ -16,26 +16,26 @@ Execute the following commands
 
      sudo ln -s /usr/bin/g++-4.8 /usr/bin/g++
 
-- Optional packages
+### Optional packages
 
      sudo apt-get install gitg
      sudo apt-get install valgrind
      sudo apt-get install doxygen
      sudo apt-get install kcachegrind
 
-- Fork Lean on github : https://github.com/leodemoura/lean
+### Fork Lean on github : https://github.com/leodemoura/lean
 
-- Create a projects directory     
+### Create a projects directory     
 
      cd ~
      mkdir projects
      cd projects
 
-- Clone your fork
+### Clone your fork
 
      git clone https://github.com/[your-user-name]/lean.git
 
-- Build Lean in debug mode
+### Build Lean in debug mode
  
      cd lean
      mkdir -p build/debug
