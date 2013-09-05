@@ -1,0 +1,1 @@
+- We can't make a consistent environment *Env* inconsistent by adding definitions and/or theorems.
