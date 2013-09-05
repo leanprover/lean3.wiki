@@ -31,7 +31,7 @@ Lean supports multiple frontends. The default frontend provides several features
 
      Variable g {A : Type} (a : A) : A
 
-`g` is a function of two arguments. The curly braces are used to mark _implicit arguments_. 
+`g` is a function with two arguments. The curly braces are used to mark _implicit arguments_. 
 Then, whenever we write `g a`, the system automatically creates `g _ a`. 
 
 The _Lean elaborator_ is the module responsible for filling the holes. Actually, it only manages the collection of tools and components that do all the hard work.
