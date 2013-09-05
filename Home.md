@@ -1,1 +1,1 @@
-- https://github.com/leodemoura/lean/wiki/Preparing-working-environment-(Ubuntu-12.04)
+[Setting up development working station](https://github.com/leodemoura/lean/wiki/Preparing-working-environment-(Ubuntu-12.04))
