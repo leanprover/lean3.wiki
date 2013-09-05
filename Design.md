@@ -3,9 +3,7 @@ In Lean, the main activity consists in building Environments containing: definit
 We can't make a consistent environment *Env* inconsistent by adding definitions and/or theorems. This is guaranteed by the Lean Kernel.
 
 On the other hand, a user can make the environment inconsistent by adding axioms and variable definitions. 
-Regarding variable definitions, the inconsistency can be introduced when we declare that an empty type is inhabited. Actually, variable definitions and axioms have the same status from the Lean Kernel point of view. There is not real difference. An command `Axiom H : a > 0` is conceptually identical to `Variable H : a > 0`.
-
-Similarly, a Theorem is just a definition. 
+Regarding variable definitions, the inconsistency can be introduced when we declare that an empty type is inhabited. Actually, variable definitions and axioms have the same status from the Lean Kernel point of view. There is not real difference. An command `Axiom H : a > 0` is conceptually identical to `Variable H : a > 0`. Similarly, a Theorem is just a definition. 
 
 The Kernel does not provide any form of automation. It is just doing "bookkeeping" and type checking. In Lean, "proof checking is type checking". 
 
