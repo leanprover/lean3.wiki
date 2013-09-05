@@ -65,11 +65,11 @@ Users may react by filling some of the holes themselves, or realizing that it is
 
 - In Lean, we provide a frontend for the SMT 2.0 standard. It is very straightforward to map the SMT constructs into the framework above. For example, the SMT commands
 
-       (declare-fun a () Int)
-       (declare-fun b () Int)
-       (assert (> a 0)) 
-       (assert (< b a))
-       (check-sat)
+         (declare-fun a () Int)
+         (declare-fun b () Int)
+         (assert (> a 0)) 
+         (assert (< b a))
+         (check-sat)
 
 are mapped to
 
