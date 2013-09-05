@@ -1,1 +1,1 @@
-[Setting up development environment based on Ubuntu 12.04](https://github.com/leodemoura/lean/wiki/Preparing-working-environment-(Ubuntu-12.04))
+https://github.com/leodemoura/lean/wiki/Preparing-working-environment-(Ubuntu-12.04)
