@@ -1,17 +1,17 @@
-- In Lean, the main activity consists in building Environments containing: definitions, theorems, axioms and variable definitions.
+In Lean, the main activity consists in building Environments containing: definitions, theorems, axioms and variable definitions.
 
-- We can't make a consistent environment *Env* inconsistent by adding definitions and/or theorems. This is guaranteed by the Lean Kernel.
+We can't make a consistent environment *Env* inconsistent by adding definitions and/or theorems. This is guaranteed by the Lean Kernel.
 
-- On the other hand, a user can make the environment inconsistent by adding axioms and variable definitions. 
+On the other hand, a user can make the environment inconsistent by adding axioms and variable definitions. 
 Regarding variable definitions, the inconsistency can be introduced when we declare that an empty type is inhabited. Actually, variable definitions and axioms have the same status from the Lean Kernel point of view. There is not real difference. An command `Axiom H : a > 0` is conceptually identical to `Variable H : a > 0`.
 
-- Similarly, a Theorem is just a definition. 
+Similarly, a Theorem is just a definition. 
 
-- The Kernel does not provide any form of automation. It is just doing "bookkeeping" and type checking. In Lean, "proof checking is type checking". 
+The Kernel does not provide any form of automation. It is just doing "bookkeeping" and type checking. In Lean, "proof checking is type checking". 
 
-- Building objects such as definitions and theorems without any form of automation is quite laborious. So, one of the main goals of the Lean project is to provide a lot of building blocks to automate the process of creating new definitions and theorems.
+Building objects such as definitions and theorems without any form of automation is quite laborious. So, one of the main goals of the Lean project is to provide a lot of building blocks to automate the process of creating new definitions and theorems.
 
-- In Lean, we allow users to provide partially specified objects such as definitions and theorems. A partially specified object is an object with "holes". The "holes" marks parts that must be automatically constructed by Lean. In a nutshell, Lean can be viewed as a system for synthesizing proofs, terms, types, etc. Here is a simple example:
+In Lean, we allow users to provide partially specified objects such as definitions and theorems. A partially specified object is an object with "holes". The "holes" marks parts that must be automatically constructed by Lean. In a nutshell, Lean can be viewed as a system for synthesizing proofs, terms, types, etc. Here is a simple example:
 
       Variable a : Nat
       Axiom a > 0
@@ -63,7 +63,7 @@ The `Trivial` denotes a proof by evaluation. That is, if we replace `a` with `1`
 4) Finally, the elaborator may fail because of its own limitations. In this case, it produces a trace explaining why a particular hole could not be filled. It might still be possible to fill the whole, but the elaborator does not know how to do it. Note that, the trace may contain an environment that provides definitions for some of the variables and axioms in the user environment. This partial environment may help the user to understand why a particular hole could not be filled.
 Users may react by filling some of the holes themselves, or realizing that it is indeed impossible to fill the holes.
 
-- In Lean, we provide a frontend for the SMT 2.0 standard. It is very straightforward to map the SMT constructs into the framework above. For example, the SMT commands
+In Lean, we provide a frontend for the SMT 2.0 standard. It is very straightforward to map the SMT constructs into the framework above. For example, the SMT commands
 
          (declare-fun a () Int)
          (declare-fun b () Int)
