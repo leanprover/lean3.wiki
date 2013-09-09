@@ -24,8 +24,8 @@ Here is another example with multiple holes.
      Variable a : Nat
      Variable b : Nat
      Axiom H1 : a = b
-     Axiom H2 : g _ a > 0
-     Theorem T1 : g _ b > 0 := _
+     Axiom H2 : (g _ a) > 0
+     Theorem T1 : (g _ b) > 0 := _
 
 Lean supports multiple frontends. The default frontend provides several features that automatically create holes for users. For example, we can write:
 
