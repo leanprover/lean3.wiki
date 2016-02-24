@@ -19,10 +19,20 @@ This document aims to be a complete reference for when definitions do and do not
     
     Example: we might have reflexivity-simplification rules for definitions that wrap recursors that only trigger if the major premise is not stuck.
 
+- A definition can be unfolded because of a unification hint.
+
+    Example: In `is_def_eq(f, g)`, it might be the case that neither `f` nor `g` would normally be unfolded but that the _pair_ `(f, g)` triggers a unification hint that causes one or both of them to be unfolded.
+
 - A definition can be unfolded "monotonically" by blast.
 
-    Example: given `H : f x` and `f x := g x x`, blast might add the hypotheses `H' : g x x := H` and `HH' : H = H' := rfl`. We call this _monotonic_ because we have not lost the original folded version. Note that we can use reflexivity-simplification rules monotonically as well.
+    Example: given `H : f x` and `f x := g x x`, blast might add the hypotheses `H' : g x x := H` and `HH' : H = H' := rfl`. We call this _monotonic_ because we have not lost the original folded version. Note that we can use reflexivity-simplification rules monotonically as well. 
 
 - A definition can be unfolded eagerly and permanently by blast.
     
     Example: blast currently unfolds every `[reducible]` definition appearing in the context during initialization. Most blast modules that track lemmas in the environment (e.g. the simplifier) also unfold `[reducible]` definitions eagerly in the lemmas that they track.
+
+#### Complications
+
+- Some data structures may be indexed by constant names or head symbols, and are hence inherently not robust to delta reduction.
+ 
+    Example: if `f := g` but `f` is not eagerly reduced by blast, then a `[backward]` lemma `H` with result `g` would not be considered for a backwards action for goal `f` even if `is_def_eq(f, g)`. Note that `H` would not be tried even if `f` were monotonically unfolded so that the context contained `Hfg : f = g`. However, `H` would fire if e.g. a `subst` action replaced the goal with `g`.
