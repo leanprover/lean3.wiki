@@ -36,3 +36,13 @@ This document aims to be a complete reference for when definitions do and do not
 - Some data structures may be indexed by constant names or head symbols, and are hence inherently not robust to delta reduction.
  
     Example: if `f := g` but `f` is not eagerly reduced by blast, then a `[backward]` lemma `H` with result `g` would not be considered for a backwards action for goal `f` even if `is_def_eq(f, g)`. Note that `H` would not be tried even if `f` were monotonically unfolded so that the context contained `Hfg : f = g`. However, `H` would fire if e.g. a `subst` action replaced the goal with `g`.
+
+#### `is_def_eq` scenarios
+
+- Sometimes we may expect `is_def_eq` to fail and want to prevent a lot of wasted unfolded
+
+    Example: if we are doing search
+
+- Sometimes the user may say "I am willing to suffer a long delay if it turns out I am wrong about `is_def_eq(_, _) being true"
+
+    Example: `exact` tactic
