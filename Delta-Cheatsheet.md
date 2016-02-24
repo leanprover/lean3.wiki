@@ -23,13 +23,13 @@ This document aims to be a complete reference for when definitions do and do not
 
     Example: In `is_def_eq(f, g)`, it might be the case that neither `f` nor `g` would normally be unfolded but that the _pair_ `(f, g)` triggers a unification hint that causes one or both of them to be unfolded.
 
-- A definition can be unfolded "monotonically" by blast.
-
-    Example: given `H : f x` and `f x := g x x`, blast might add the hypotheses `H' : g x x := H` and `HH' : H = H' := rfl`. We call this _monotonic_ because we have not lost the original folded version. Note that we can use reflexivity-simplification rules monotonically as well. 
-
 - A definition can be unfolded eagerly and permanently by blast.
     
     Example: blast currently unfolds every `[reducible]` definition appearing in the context during initialization. Most blast modules that track lemmas in the environment (e.g. the simplifier) also unfold `[reducible]` definitions eagerly in the lemmas that they track.
+
+- A definition can be unfolded "monotonically" by blast.
+
+    Example: given `H : f x` and `f x := g x x`, blast might add the hypotheses `H' : g x x := H` and `HH' : H = H' := rfl`. We call this _monotonic_ because we have not lost the original folded version. Note that we can use reflexivity-simplification rules monotonically as well. 
 
 #### Complications
 
