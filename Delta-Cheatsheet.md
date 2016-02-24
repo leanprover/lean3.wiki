@@ -11,7 +11,7 @@ This document aims to be a complete reference for when definitions do and do not
 
     Example: if `g := f`, then `is_def_eq(f a, g a)` could detect that the _depth_ of `g` is larger than the depth of `f` and so unfold `g` first before proceeding.
 
-- A definition can be unfolded because a Pi type is expected or required.
+- A definition can be unfolded because a Pi type or a Sort is expected or required.
 
     Comment: we may not want a special case for this. If a definition unfolds to a Pi type, we might want to require the annotation reflect that.
 
@@ -39,7 +39,7 @@ This document aims to be a complete reference for when definitions do and do not
 
 #### `is_def_eq` scenarios
 
-- Sometimes we may expect `is_def_eq` to fail and want to prevent a lot of wasted unfolded
+- Sometimes we may expect `is_def_eq` to fail and want to prevent a lot of wasted unfolding.
 
     Example: if we are doing search
 
