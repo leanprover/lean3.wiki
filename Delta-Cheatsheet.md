@@ -1,1 +1,28 @@
-# Delta cheatsheet
+#### Goal
+This document aims to be a complete reference for when definitions do and do not get unfolded in Lean. It will take several weeks until it even begins to resemble such a document.
+
+#### Different styles of unfolding
+
+- A definition can be unfolded eagerly during `is_def_eq`.
+
+    Example: `is_def_eq(a, b)` could in principle unfold all `[reducible]` layers of both `a` and `b` eagerly before proceeding. This is not currently done.
+
+- A definition can be unfolded lazily during `is_def_eq`.
+
+    Example: if `g := f`, then `is_def_eq(f a, g a)` could detect that the _depth_ of `g` is larger than the depth of `f` and so unfold `g` first before proceeding.
+
+- A definition can be unfolded because a Pi type is expected or required.
+
+    Comment: we may not want a special case for this. If a definition unfolds to a Pi type, we might want to require the annotation reflect that.
+
+- A definition can be unfolded if it matches a particular pattern.
+    
+    Example: we might have reflexivity-simplification rules for definitions that wrap recursors that only trigger if the major premise is not stuck.
+
+- A definition can be unfolded "monotonically" by blast.
+
+    Example: given `H : f x` and `f x := g x x`, blast might add the hypotheses `H' : g x x := H` and `HH' : H = H' := rfl`. We call this _monotonic_ because we have not lost the original folded version. Note that we can use reflexivity-simplification rules monotonically as well.
+
+- A definition can be unfolded eagerly and permanently by blast.
+    
+    Example: blast currently unfolds every `[reducible]` definition appearing in the context during initialization. Most blast modules that track lemmas in the environment (e.g. the simplifier) also unfold `[reducible]` definitions eagerly in the lemmas that they track.
