@@ -85,6 +85,8 @@ This document aims to be a complete reference for when definitions do and do not
 
 #### First attempt at a strategy
 
+##### Approach
+
 - Four levels of reducibility, as there are now (not suggesting these names):
     - eager
     - lazy
@@ -106,3 +108,11 @@ This document aims to be a complete reference for when definitions do and do not
 - `[constructor]` and recursor-normalization is done in tactics and blast actions and not in unification, details TBD.
 
 - We may also need a `conservative` mode for unification (to be used during search, e.g. type class resolution) that does not even do lazy unfolding, and only considers the `eager` rules.
+
+##### Example annotations
+
+- `definition left_inverse (g : B → A) (f : A → B) : Prop := ∀x, g (f x) = x`
+
+    Comments: it seems weird to make this `[eager]` and not allow blast to ever see it, because it is obviously a useful abstraction to humans. There is also useful _lexical_ information in the name, that (a) makes the analogy to other variants of inverses more clear and (b) makes it _much_ easier to locate informal proofs online. 
+
+
