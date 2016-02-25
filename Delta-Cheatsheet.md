@@ -121,7 +121,7 @@ This document aims to be a complete reference for when definitions do and do not
 
     Issue: even if we wanted blast to monotonically unfold it, we may still want the unifier to eagerly unfold it. There might be benefits to being able to set the blast behaviour and the unifier behaviour separately, though the working hypothesis is that it would not be worth the extra complexity in annotations. 
 
-- `definition weak_order.to_has_le [reducible] [instance] [trans_instance] : Π (A : Type) [s : weak_order A], has_le A`
+- `definition weak_order.to_has_le : Π (A : Type) [s : weak_order A], has_le A`
 
     Suggested annotation: `[lazy]`
  
@@ -129,7 +129,7 @@ This document aims to be a complete reference for when definitions do and do not
 
     Issue: we don't want blast to monotonically unfold this. We floated the idea above of a `no-blast` tag for this purpose, though this may not be a great solution.
 
-- `definition id [reducible] [unfold_full] : Π {A : Type}, A → A`
+- `definition id : Π {A : Type}, A → A`
 
     Suggested annotation: `[liberal]`, but with an `[unfold_full]` lemma tagged as `[eager]`.
 
@@ -144,5 +144,12 @@ This document aims to be a complete reference for when definitions do and do not
 - `definition confluent := ∀ {x y1 y2 : A}, rtc R x y1 → rtc R x y2 → joinable R y1 y2`
 
     Suggested annotation: `[lazy]`
+
     Reason: similar to `left_inverse`
+
+- `definition compact := ...`
+
+    Suggested annotation: `[liberal]`
+    
+    Reason: it is similar to `confluent`, except there are probably more useful properties that compact sets satisfy, so it makes sense to try to reason at the higher level of abstraction first before even bothering to monotonically unfold.
 
