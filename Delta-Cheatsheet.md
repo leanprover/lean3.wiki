@@ -163,4 +163,23 @@ This document aims to be a complete reference for when definitions do and do not
 
 - For blast, the distinction between `[lazy]` and `[liberal]` is too close a call. They both get monotonically instantiated if necessary, and the only question is whether you try working with it unexpanded first, which you may as well always do. The right heuristic seems to be: if you have run out of things to instantiate at the unexpanded level, monotonically unfold. I think we will need to use learning to make more fine-grained ordering decisions.
 
-- 
+- The tension between the unifier's interpretations of the annotations and blast's is awkward.
+
+#### Second attempt at a strategy
+
+##### Approach
+
+- Still use the same annotations with the same meanings for definitions, refl-simp lemmas and `[unfold <pos>]` hints.
+
+- Different (orthogonal) annotations for the unifier and for blast.
+
+- Unifier annotations
+    - definitional-depth (heuristic for lazy unfolding, example: instances)
+    - aggressive (lazy unfold first despite low depth, example: `id.unfold_full`)
+    - expensive (do not unfold unless some non-default flag is set, possibly in addition to one of the first two annotations)
+
+- Blast annotations
+    - unfold eagerly and permanently (example: `ge`)
+    - monotonically unfold (treat `.def` as any other `[simp?]` lemma, example: `right_inverse`)
+
+- Use learning to deal with the deluge of lemmas to instantiate in blast.
