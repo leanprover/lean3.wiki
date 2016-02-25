@@ -23,7 +23,7 @@ This document aims to be a complete reference for when definitions do and do not
 
 - A definition can be unfolded during normalization if it is fully applied.
 
-    Example: `compose` has the `[unfold_full]` tag, and is unfolded during normalization if it is applied to all 3 arguments (i.e. `compose f g x` normalizes to `f (g x)`). Note that the number of arguments is not well defined in general and depends on the delta/normalization strategy being used.
+    Example: `compose` has the `[unfold_full]` tag, and is unfolded during normalization if it is applied to all 3 arguments (i.e. `compose f g x` normalizes to `f (g x)`). Note that the number of arguments is not well defined in general and depends on the delta/normalization strategy being used. Also note that we can simulate this behaviour easily with a single reflexivity-simplification rule.
 
 - A definition can be unfolded during normalization if a specified argument is a constructor.
 
