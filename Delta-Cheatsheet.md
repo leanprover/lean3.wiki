@@ -13,8 +13,6 @@ This document aims to be a complete reference for when definitions do and do not
 
 - A definition can be unfolded because a Pi type or a Sort is expected or required.
 
-    Comment: we may not want a special case for this. If a definition unfolds to a Pi type, we might want to require the annotation reflect that.
-
 - A definition can be unfolded if it matches a particular pattern.
     
     Example: we might have reflexivity-simplification rules for definitions that wrap recursors that only trigger if it is known which pattern in the definition matches.
