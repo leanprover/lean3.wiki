@@ -98,4 +98,11 @@ This document aims to be a complete reference for when definitions do and do not
 - Blast eagerly (and permanently) unfolds the `eager` ones, and monotonically unfolds the `lazy` ones. In liberal mode, if it fails it considers monotonically unfolding the `liberal` ones.
 
     Issue: there are many definitions that are likely to be tagged as `lazy` that blast has no business monotonically unfolding, e.g. those related to instances. There may need to be a `[no-blast]` annotation or something like it that means "don't bother monotonically instantiating me". 
-    Question: If hints are provided, does blast still monotonically instantiate? That is, is monotonic instantiation treated as if the `.def` lemmas were tagged as `[simp?]` for ematching, and are ignored as all other `[simp?]` lemmas are ignored when specific lemmas are passed as hints?
+    
+    Issue: If hints are provided, does blast still monotonically instantiate? That is, is monotonic instantiation treated as if the `.def` lemmas were tagged as `[simp?]` for ematching, and are ignored as are all other `[simp?]` lemmas when specific lemmas are passed as hints?
+
+- `relaxed-whnf` is used as it is now, so that when `Pi` or `Sort` is needed we find it no matter what the annotations.
+
+- `[constructor]` and recursor-normalization is done in tactics and blast actions and not in unification, details TBD.
+
+- We may also need a `conservative` mode for unification (to be used during search, e.g. type class resolution) that does not even do lazy unfolding, and only considers the `eager` rules.
