@@ -82,3 +82,20 @@ This document aims to be a complete reference for when definitions do and do not
 
     Explanation: if liberal mode started unfolding things more aggressively from the beginning, it might no longer trigger an essential unification hint. Note that unification hints can involve "magic" solutions and are not subsumed by more aggressive unfolding. 
     Solution: we keep an enum `{conservative, liberal-next, liberal-now}`. In various parts of the unifier, we check `if (liberal-now) ...`, and at the end of `on_is_def_eq_failure`, if we are `liberal-next`, we recurse with `liberal-now`. We may want to make this more graded, so that there are e.g. many different levels of liberalness.
+
+#### First attempt at a strategy
+
+- Four levels of reducibility, as there are now (not suggesting these names):
+    - eager
+    - lazy
+    - liberal
+    - never
+
+- These reducibility levels can be associated with definitions as well as with reflexivity-simplification lemmas, and perhaps with `[unfold <i1> ... <im>]` annotations as well.
+
+- The unifier does eager unfolding with the `eager` annotated definitions and reflexivity-simplification lemmas, and lazy unfolding with the `lazy` ones. In liberal mode, if it fails it considers lazy-unfolding/normalizing things with the `liberal` tag.
+
+- Blast eagerly (and permanently) unfolds the `eager` ones, and monotonically unfolds the `lazy` ones. In liberal mode, if it fails it considers monotonically unfolding the `liberal` ones.
+
+    Issue: there are many definitions that are likely to be tagged as `lazy` that blast has no business monotonically unfolding, e.g. those related to instances. There may need to be a `[no-blast]` annotation or something like it that means "don't bother monotonically instantiating me". 
+    Question: If hints are provided, does blast still monotonically instantiate? That is, is monotonic instantiation treated as if the `.def` lemmas were tagged as `[simp?]` for ematching, and are ignored as all other `[simp?]` lemmas are ignored when specific lemmas are passed as hints?
