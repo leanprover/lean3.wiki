@@ -5,13 +5,17 @@ This document aims to be a complete reference for when definitions do and do not
 
 - A definition can be unfolded eagerly during `is_def_eq`.
 
-    Example: `is_def_eq(a, b)` could in principle unfold all `[reducible]` layers of both `a` and `b` eagerly before proceeding. This is not currently done.
+    Example: `a =?= b` could in principle unfold all `[reducible]` layers of both `a` and `b` eagerly before proceeding. This is not currently done.
+    Use-case: `id (xs ++ ys) =?= id (id (xs ++ ys))` might just always unfold all the `id`s before proceeding, regardless of definitional depth or any other heuristic.
 
 - A definition can be unfolded lazily during `is_def_eq`.
 
-    Example: if `g := f`, then `is_def_eq(f a, g a)` could detect that the _depth_ of `g` is larger than the depth of `f` and so unfold `g` first before proceeding.
+    Example: if `g := f`, then `f a =?= g a` could detect that the _depth_ of `g` is larger than the depth of `f` and so unfold `g` first before proceeding.
+    Use-case: `f1 (f2 ... (fN x)...) =?= f2 (f3 ... (fN x))` would only need to unfold `f1` to confirm that the two are definitionally equal. This idiom is ubiquitous with type-class instances.
 
 - A definition can be unfolded because a Pi type or a Sort is expected or required.
+
+    Example: we may need to extract the universe level of a Sort in the app-builder.
 
 - A definition can be unfolded if it matches a particular pattern.
     
@@ -19,7 +23,8 @@ This document aims to be a complete reference for when definitions do and do not
 
 - A definition can be unfolded because of a unification hint.
 
-    Example: In `is_def_eq(f, g)`, it might be the case that neither `f` nor `g` would normally be unfolded but that the _pair_ `(f, g)` triggers a unification hint that causes one or both of them to be unfolded.
+    Example: In `f =?= g`, it might be the case that neither `f` nor `g` would normally be unfolded but that the _pair_ `(f, g)` triggers a unification hint that causes one or both of them to be unfolded.
+    Use-case: we want `n + 1 =?= succ n` to succeed even if `+` would never otherwise get reduced.
 
 - A definition can be unfolded during normalization if it is fully applied.
 
@@ -53,10 +58,12 @@ This document aims to be a complete reference for when definitions do and do not
 
     Example: if we are doing search
 
-- Sometimes the user may say "I am willing to suffer a long delay if it turns out I am wrong about `is_def_eq(_, _) being true"
+- Sometimes the user may say "I am willing to suffer a long delay if it turns out I am wrong about `_ =?= _` being true"
 
     Example: `exact` tactic
 
 - Sometimes we know _something_ is going to work, but we don't know what.
     
     Example: even though we know something is going to work, the `assumption` tactic might still not want to unfold aggressively in `H1 : P (fact 100), H2 : P 0 |- P 0`, or else risk wasting time computing `fact 100`. I think `assumption` should probably be conservative and the user should use `exact` if reductions are needed, or `blast` if the hypothesis in question contains system-generated names.
+
+#### 
