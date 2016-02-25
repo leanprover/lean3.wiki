@@ -138,5 +138,6 @@ This document aims to be a complete reference for when definitions do and do not
 - `definition add : Π {A : Type} [s : has_add A], A → A → A`
 
     Suggested annotation: `[never]`, but with unfold hints for concrete cases, e.g. `add ?n ?m =?= succ ?k`, and with a ton of special-purpose support for reasoning about `add` in other parts of the system.
+    
     Comment: I doubt it but we may want more flexible unification hints. If all but one of the four arguments are constructor applications and the instance of `add` is computable, then we can solve the unification constraint with some cleverness. 
 
