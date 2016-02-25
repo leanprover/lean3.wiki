@@ -66,7 +66,15 @@ This document aims to be a complete reference for when definitions do and do not
     
     Example: even though we know something is going to work, the `assumption` tactic might still not want to unfold aggressively in `H1 : P (fact 100), H2 : P 0 |- P 0`, or else risk wasting time computing `fact 100`. I think `assumption` should probably be conservative and the user should use `exact` if reductions are needed, or `blast` if the hypothesis in question contains system-generated names.
 
-#### Properties we want
+#### High-level desiderata
+
+- Above all we want the delta strategy to be simple and stable enough that this cheat-sheet can exist, can be maintained, and can be understood.
+
+- We want the strategy to be flexibly robust -- that is, we want the user to be able to say "I'll pay for the compute time, just please don't fail for some stupid reason relating to `delta`".
+
+- When running in more performance-stingy contexts, we want it to be easy for the user to figure out what went wrong (what did not get unfolded in the right place) and figure out what annotations need to be tweaked or hints provided to address the problem.
+
+#### Specific properties we want
 
 - Any unification problem that can be solved in conservative mode should be solvable in liberal mode as well.
 
