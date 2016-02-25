@@ -66,4 +66,9 @@ This document aims to be a complete reference for when definitions do and do not
     
     Example: even though we know something is going to work, the `assumption` tactic might still not want to unfold aggressively in `H1 : P (fact 100), H2 : P 0 |- P 0`, or else risk wasting time computing `fact 100`. I think `assumption` should probably be conservative and the user should use `exact` if reductions are needed, or `blast` if the hypothesis in question contains system-generated names.
 
-#### 
+#### Properties we want
+
+- Any unification problem that can be solved in conservative mode should be solvable in liberal mode as well.
+
+    Explanation: if liberal mode started unfolding things more aggressively from the beginning, it might no longer trigger an essential unification hint. Note that unification hints can involve "magic" solutions and are not subsumed by more aggressive unfolding. 
+    Solution: we keep an enum `{conservative, liberal-next, liberal-now}`. In various parts of the unifier, we check `if (liberal-now) ...`, and at the end of `on_is_def_eq_failure`, if we are `liberal-next`, we recurse with `liberal-now`. We may want to make this more graded, so that there are e.g. many different levels of liberalness.
