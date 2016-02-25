@@ -195,3 +195,10 @@ This document aims to be a complete reference for when definitions do and do not
 - Question: does the unifier `aggressive` annotation correspond (almost) exactly to the blast `eager` annotation?
 
 - What are the definitions we never want to unfold in blast, monotonically or otherwise? I want to say instances, but only because we normalize these in the simplifier, and because e-matching and other modules treat instances specially so `cc` doesn't need to match them.
+
+#### Third attempt at a strategy
+
+- Cost: `cheap` vs `normal` vs `expensive`
+- Lazy strategy: `depth-based` vs `aggressive`
+- Blast: `eager` vs `monotonic`
+
