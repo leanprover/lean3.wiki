@@ -23,6 +23,18 @@ This document aims to be a complete reference for when definitions do and do not
 
     Example: In `is_def_eq(f, g)`, it might be the case that neither `f` nor `g` would normally be unfolded but that the _pair_ `(f, g)` triggers a unification hint that causes one or both of them to be unfolded.
 
+- A definition can be unfolded during normalization if it is fully applied.
+
+    Example: `compose` has the `[unfold_full]` tag, and is unfolded during normalization if it is applied to all 3 arguments (i.e. `compose f g x` normalizes to `f (g x)`). Note that the number of arguments is not well defined in general and depends on the delta/normalization strategy being used.
+
+- A definition can be unfolded during normalization if a specified argument is a constructor.
+
+    Example: `pred : nat -> nat` has the `[unfold 1]` tag and gets unfolded during normalization if its argument is zero or succ. 
+
+- A definition can be unfolded during normalization if it is if an outer application is expecting a constructor at that position.
+
+    Example: `pair` has the `[constructor]` tag and so gets unfolded during normalization if an application of `pair` occurs in the major premise of `pair.rec`.
+
 - A definition can be unfolded eagerly and permanently by blast.
     
     Example: blast currently unfolds every `[reducible]` definition appearing in the context during initialization. Most blast modules that track lemmas in the environment (e.g. the simplifier) also unfold `[reducible]` definitions eagerly in the lemmas that they track.
