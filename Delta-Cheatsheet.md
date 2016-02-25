@@ -50,7 +50,7 @@ This document aims to be a complete reference for when definitions do and do not
 
 - Some data structures may be indexed by constant names or head symbols, and are hence inherently not robust to delta reduction.
  
-    Example: if `f := g` but `f` is not eagerly reduced by blast, then a `[backward]` lemma `H` with result `g` would not be considered for a backwards action for goal `f` even if `is_def_eq(f, g)`. Note that `H` would not be tried even if `f` were monotonically unfolded so that the context contained `Hfg : f = g`. However, `H` would fire if e.g. a `subst` action replaced the goal with `g`.
+    Example: if `f := g` but `f` is not eagerly reduced by blast, then a `[backward]` lemma `H` with result `g` would not be considered for a backwards action for goal `f` even if `is_def_eq(f, g)`. Note that `H` would not be tried even if `f` were monotonically unfolded so that the context contained `Hfg : f = g`. However, `H` would fire if e.g. a `subst` action replaced the goal with `g`. This still seems brittle though. It would be more robust to lookup the `[backward]` rules for every term in the CC equivalence class of the goal.
 
 #### `is_def_eq` scenarios
 
