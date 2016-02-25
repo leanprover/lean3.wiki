@@ -139,5 +139,10 @@ This document aims to be a complete reference for when definitions do and do not
 
     Suggested annotation: `[never]`, but with unfold hints for concrete cases, e.g. `add ?n ?m =?= succ ?k`, and with a ton of special-purpose support for reasoning about `add` in other parts of the system.
     
-    Comment: I doubt it but we may want more flexible unification hints. If all but one of the four arguments are constructor applications and the instance of `add` is computable, then we can solve the unification constraint with some cleverness. 
+    Comment: I doubt it but we may want more flexible unification hints. If all but one of the four arguments are constructor applications and the instance of `add` is computable, then we can solve the unification constraint with some cleverness.
+
+- `definition confluent := ∀ {x y1 y2 : A}, rtc R x y1 → rtc R x y2 → joinable R y1 y2`
+
+    Suggested annotation: `[lazy]`
+    Reason: similar to `left_inverse`
 
