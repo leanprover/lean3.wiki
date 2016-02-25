@@ -59,4 +59,4 @@ This document aims to be a complete reference for when definitions do and do not
 
 - Sometimes we know _something_ is going to work, but we don't know what.
     
-    Example: even though we know something is going to work, the `assumption` tactic might still not want to unfold aggressively in `H1 : P (fact 100), H2 : P 0 |- P 0`, or else risk wasting time computing `fact 100`. I think `assumption` should be probably conservative and the user should use `exact` if reductions are needed, or `blast` if the hypothesis in question contains system-generated names.
+    Example: even though we know something is going to work, the `assumption` tactic might still not want to unfold aggressively in `H1 : P (fact 100), H2 : P 0 |- P 0`, or else risk wasting time computing `fact 100`. I think `assumption` should probably be conservative and the user should use `exact` if reductions are needed, or `blast` if the hypothesis in question contains system-generated names.
