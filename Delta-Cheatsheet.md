@@ -176,7 +176,7 @@ This document aims to be a complete reference for when definitions do and do not
 - Unifier annotations
     - definitional-depth (heuristic for lazy unfolding, example: instances)
     - aggressive (lazy unfold first despite low depth, example: `id.unfold_full`)
-    - expensive (do not unfold unless some non-default flag is set, possibly in addition to one of the first two annotations)
+    - expensive (do not unfold unless some non-default flag is set; possibly in addition to one of the first two annotations)
 
 - Blast annotations
     - unfold eagerly and permanently (example: `ge`)
