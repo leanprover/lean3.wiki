@@ -74,7 +74,7 @@ This document aims to be a complete reference for when definitions do and do not
 
 - When running in more performance-stingy contexts, we want it to be easy for the user to figure out what went wrong (what did not get unfolded in the right place) and figure out what annotations need to be tweaked or hints provided to address the problem.
 
-- Rely on lazy unfolding in the unifier as little as possible, and rely on eager unfolding + "monotonic" unfolding (+ cc) in blast as much as possible.
+- Rely on lazy unfolding in the unifier as little as possible, and rely on eager unfolding + "monotonic" unfolding (+ cc) in blast as much as possible. Note: unifying instances is the main use-case for lazy unfolding.
 
 #### Specific properties we want
 
