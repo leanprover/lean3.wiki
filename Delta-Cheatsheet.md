@@ -183,3 +183,11 @@ This document aims to be a complete reference for when definitions do and do not
     - monotonically unfold (treat `.def` as any other `[simp?]` lemma, example: `right_inverse`)
 
 - Use learning to deal with the deluge of lemmas to instantiate in blast.
+
+##### Issues
+
+- These unifier annotations may not give us enough flexibility for "fast `is_def_eq`" as needed in search, e.g. type-class resolution. There is only one bit -- `expensive` vs `not-expensive`. We may want `cheap` / `normal` / `expensive`.
+
+- There may still be some confusion due to indexing data structures. The trick discussed above for `[backwards]` mitigates the problem in some cases but not others. This seems unavoidable to me.
+
+- Since blast would no longer be able to distinguish between "expensive" unfoldings and cheap ones, we would need to rely heavily on learning. A simple fix is to make the `cheap` vs `normal` vs `expensive` that we need for the unifier interpreted by blast as well, so that e.g. the `cheap` ones are always monotonically unfolded, the `normal` ones are considered regular lemmas for instantiation, and the `expensive` ones are not considered unless a flag is set.
