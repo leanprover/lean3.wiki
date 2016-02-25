@@ -56,3 +56,7 @@ This document aims to be a complete reference for when definitions do and do not
 - Sometimes the user may say "I am willing to suffer a long delay if it turns out I am wrong about `is_def_eq(_, _) being true"
 
     Example: `exact` tactic
+
+- Sometimes we know _something_ is going to work, but we don't know what.
+    
+    Example: even though we know something is going to work, the `assumption` tactic might still not want to unfold aggressively in `H1 : P (fact 100), H2 : P 0 |- P 0`, or else risk wasting time computing `fact 100`. I think `assumption` should be probably conservative and the user should use `exact` if reductions are needed, or `blast` if the hypothesis in question contains system-generated names.
