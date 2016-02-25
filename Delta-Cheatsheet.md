@@ -191,3 +191,7 @@ This document aims to be a complete reference for when definitions do and do not
 - There may still be some confusion due to indexing data structures. The trick discussed above for `[backwards]` mitigates the problem in some cases but not others. This seems unavoidable to me.
 
 - Since blast would no longer be able to distinguish between "expensive" unfoldings and cheap ones, we would need to rely heavily on learning. A simple fix is to make the `cheap` vs `normal` vs `expensive` that we need for the unifier interpreted by blast as well, so that e.g. the `cheap` ones are always monotonically unfolded, the `normal` ones are considered regular lemmas for instantiation, and the `expensive` ones are not considered unless a flag is set.
+
+- Question: does the unifier `aggressive` annotation correspond (almost) exactly to the blast `eager` annotation?
+
+- What are the definitions we never want to unfold in blast, monotonically or otherwise? I want to say instances, but only because we normalize these in the simplifier, and because e-matching and other modules treat instances specially so `cc` doesn't need to match them.
