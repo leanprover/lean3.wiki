@@ -114,18 +114,24 @@ This document aims to be a complete reference for when definitions do and do not
 - `definition left_inverse (g : B → A) (f : A → B) : Prop := ∀x, g (f x) = x`
 
     Comments: it seems weird to make this `[eager]` and not allow blast to ever see it, because it is obviously a useful abstraction to humans. There is also useful _lexical_ information in the name, that (a) makes the analogy to other variants of inverses more clear and (b) makes it _much_ easier to locate informal proofs online.
+
     Suggested annotation: `[lazy]`
+
     Reason: There are not that many lemmas that use it, and the property it hides is not that complicated and very likely to be useful. We will very often want to _at least_ monotonically unfold it to expose the `Pi`.
+
     Issue: even if we wanted blast to monotonically unfold it, we may still want the unifier to eagerly unfold it. There might be benefits to being able to set the blast behaviour and the unifier behaviour separately, though the working hypothesis is that it would not be worth the extra complexity in annotations. 
 
 - `definition weak_order.to_has_le [reducible] [instance] [trans_instance] : Π (A : Type) [s : weak_order A], has_le A`
 
     Suggested annotation: `[lazy]`
+ 
     Comments: instances are the main use-case for lazy unfolding in the unifier.
+
     Issue: we don't want blast to monotonically unfold this. We floated the idea above of a `no-blast` tag for this purpose, though this may not be a great solution.
 
 - `definition id [reducible] [unfold_full] : Π {A : Type}, A → A`
 
     Suggested annotation: `[liberal]`, but with an `[unfold_full]` lemma tagged as `[eager]`.
+
     Comments: we never want to see `@id A a`, we always want that simplified to `a`. On the other hand, we don't want to unfold `@id A` to `fun a, a` unnecessarily, yet still don't want unification to fail in liberal mode on `@id A =?= fun a:A, a`.
 
