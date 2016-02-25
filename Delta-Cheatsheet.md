@@ -34,7 +34,7 @@ This document aims to be a complete reference for when definitions do and do not
 
     Example: `pred : nat -> nat` has the `[unfold 1]` tag and gets unfolded during normalization if its argument is zero or succ. 
 
-- A definition can be unfolded during normalization if it is if an outer application is expecting a constructor at that position.
+- A definition can be unfolded during normalization if an outer application is expecting a constructor at that position.
 
     Example: `pair` has the `[constructor]` tag and so gets unfolded during normalization if an application of `pair` occurs in the major premise of `pair.rec`.
 
