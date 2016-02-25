@@ -111,6 +111,12 @@ This document aims to be a complete reference for when definitions do and do not
 
 ##### Example annotations
 
+- `definition ge [reducible] {A : Type} [s : has_le A] (a b : A) : Prop := le b a`
+
+    Suggested annotation: `[eager]`
+    Reason: we want to "normalize" arithmetic expressions to only use `le`, and want to think about `ge` as notational convenience alone. 
+    Possible alternative: special purpose normalization for arithmetic expressions.
+
 - `definition left_inverse (g : B → A) (f : A → B) : Prop := ∀x, g (f x) = x`
 
     Comments: it seems weird to make this `[eager]` and not allow blast to ever see it, because it is obviously a useful abstraction to humans. There is also useful _lexical_ information in the name, that (a) makes the analogy to other variants of inverses more clear and (b) makes it _much_ easier to locate informal proofs online.
