@@ -113,6 +113,7 @@ This document aims to be a complete reference for when definitions do and do not
 
 - `definition left_inverse (g : B → A) (f : A → B) : Prop := ∀x, g (f x) = x`
 
-    Comments: it seems weird to make this `[eager]` and not allow blast to ever see it, because it is obviously a useful abstraction to humans. There is also useful _lexical_ information in the name, that (a) makes the analogy to other variants of inverses more clear and (b) makes it _much_ easier to locate informal proofs online. 
-
+    Comments: it seems weird to make this `[eager]` and not allow blast to ever see it, because it is obviously a useful abstraction to humans. There is also useful _lexical_ information in the name, that (a) makes the analogy to other variants of inverses more clear and (b) makes it _much_ easier to locate informal proofs online.
+    Suggested annotation: `[lazy]`
+    Reason: There are not that many lemmas that use it, and the property it hides is not that complicated and very likely to be useful. We will very often want to _atleast_ monotonically unfold it to expose the `Pi`. 
 
