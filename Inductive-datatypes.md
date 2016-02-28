@@ -72,13 +72,16 @@ example : @tree_list.rec A C₁ C₂ h₁ h₂ h₃ h₄ (tree_list.nil A) = h�
 rfl
 
 example (t : tree A) (l : tree_list A) :
-  @tree_list.rec A C₁ C₂ h₁ h₂ h₃ h₄ (tree_list.cons t l) = h₂ t l (@tree.rec A C₁ C₂ h₁ h₂ h₃ h₄ t) (@tree_list.rec A C₁ C₂ h₁ h₂ h₃ h₄ l) :=
+  @tree_list.rec A C₁ C₂ h₁ h₂ h₃ h₄ (tree_list.cons t l) = 
+  h₂ t l (@tree.rec A C₁ C₂ h₁ h₂ h₃ h₄ t) (@tree_list.rec A C₁ C₂ h₁ h₂ h₃ h₄ l) :=
 rfl
 
 example (a : A) : @tree.rec A C₁ C₂ h₁ h₂ h₃ h₄ (tree.leaf a) = h₃ a :=
 rfl
 
-example (l : tree_list A) : @tree.rec A C₁ C₂ h₁ h₂ h₃ h₄ (tree.node l) = h₄ l (@tree_list.rec A C₁ C₂ h₁ h₂ h₃ h₄ l) :=
+example (l : tree_list A) : 
+  @tree.rec A C₁ C₂ h₁ h₂ h₃ h₄ (tree.node l) = 
+  h₄ l (@tree_list.rec A C₁ C₂ h₁ h₂ h₃ h₄ l) :=
 rfl
 ```
 
