@@ -169,5 +169,6 @@ this (of_list_to_list (of_list c))
 ```
 
 Here are some issues for this approach:
-1- Code generators. We don't want to keep converting back and forth between `list (tree A)` and `tree_list A`. The code generator should be smart enough to handle `tlist.cases_on` efficiently.
-2- Definitional package. One of our current TODO lists is to generate induction principles for recursive definitions. The definitional package would not be able to assume that the `tlist.cases_on` computational rule holds definitionally.
+
+1. Code generators. We don't want to keep converting back and forth between `list (tree A)` and `tree_list A`. The code generator should be smart enough to handle `tlist.cases_on` efficiently.
+2. Definitional package. One of our current TODO lists is to generate induction principles for recursive definitions. The definitional package would not be able to assume that the `tlist.cases_on` computational rule holds definitionally.
