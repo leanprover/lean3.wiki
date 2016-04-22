@@ -20,4 +20,6 @@ definition pmap_eq_equiv (f g : A →* B) : (f = g) ≃ (f ~* g)
 + Formalize chapters 10.2, 10.3 and 10.4 about cardinals and ordinals from the book.
 + The van Kampen theorem (could port from [Agda](https://github.com/HoTT/HoTT-Agda/blob/master/old/Homotopy/VanKampen.agda)).
 + The 3x3 lemma (could port from [Agda](https://github.com/HoTT/HoTT-Agda/tree/master/homotopy/3x3)).
++ The results from section 8.8 of the book, most notably the truncated Whitehead theorem (Theorem 8.8.3)
++ Blakers-Massey Theorem (Faviona's Agda formalization is [here](https://github.com/HoTT/HoTT-Agda/blob/1.0/Homotopy/BlakersMassey.agda), Dan Licata has a different formalization)
 + _add more here_
