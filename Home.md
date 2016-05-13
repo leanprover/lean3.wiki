@@ -1,1 +1,1 @@
-We are currently not using the wiki feature
+We are currently not using the wiki feature very much. In the sidebar you'll find links to the existing pages.
