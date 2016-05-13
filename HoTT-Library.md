@@ -19,6 +19,6 @@ definition pmap_eq_equiv (f g : A →* B) : (f = g) ≃ (f ~* g)
 + Show that various constructions (like `inverseo`) for pathovers (defined in `init.pathover` are equivalences), similar to the proofs in `types.eq` for constructions for paths.
 + Formalize chapters 10.2, 10.3 and 10.4 about cardinals and ordinals from the book.
 + The van Kampen theorem (could port from [Agda](https://github.com/HoTT/HoTT-Agda/blob/master/old/Homotopy/VanKampen.agda)).
-+ The 3x3 lemma (could port from [Agda](https://github.com/HoTT/HoTT-Agda/tree/master/homotopy/3x3)).
++ The 3x3 lemma (could port from [Agda](https://github.com/HoTT/HoTT-Agda/tree/master/theorems/homotopy/3x3)).
 + Blakers-Massey Theorem (Faviona's Agda formalization is [here](https://github.com/HoTT/HoTT-Agda/blob/1.0/Homotopy/BlakersMassey.agda), Dan Licata has a different formalization)
 + _add more here_
