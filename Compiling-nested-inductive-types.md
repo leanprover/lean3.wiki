@@ -27,19 +27,39 @@ We can then search for other occurrences in the declaration of `foo` that match 
 
 ```Lean
 inductive foo (A : Type) : nat → Type :=
-| mk : Π (n : nat), fprod A 0 1 → fprod A n (n+1) → foo A (n+2)
+| mk : Π {n : nat}, fprod A 0 1 → fprod A n (n+1) → foo A (n+2)
 with fprod : nat → nat → Type :=
-| mk : Π n₁ n₂, foo A n₁ → foo A n₂ → fprod A n₁ n₂
+| mk : Π {n₁ n₂}, foo A n₁ → foo A n₂ → fprod A n₁ n₂
+
+definition real_foo.mk (A : Type)
+                       (n : nat)
+                       (p₁ : prod (foo A 0) (foo A 1))
+                       (p₂ : prod (foo A n) (foo A (n+1)))
+                         : foo A (n+2) :=
+match p₁, p₂ with
+| prod.mk f₁ f₂, prod.mk f₃ f₄ :=  foo.mk (fprod.mk f₁ f₂) (fprod.mk f₃ f₄)
+end
 ```
 
 ### Option 2: Only abstract non-parameter locals
 
-The other option is to only generalize as much as is necessary to process each nested application in sequence. For `prod (foo A 0) (foo A 1)`, we do not need our new inductive type to have any indices. However, since it does not syntactically match `prod (foo A <n>) (foo A (<n> + 1))`, we need to create a second copy of `prod` as well, and this second copy must take `<n>` as an index. Here is the result:
+The other option is to only generalize as much as is necessary to process each nested application in sequence. For `prod (foo A 0) (foo A 1)`, we do not need our new inductive type to have any indices. However, since it does not syntactically match `prod (foo A <n>) (foo A (<n> + 1))` (up to locals-renaming), we need to create a second copy of `prod` as well, and this second copy must take `<n>` as an index. Here is the result:
 ```Lean
 inductive foo (A : Type) : nat → Type :=
-| mk : Π (n : nat), fprod₁ A → fprod₂ A n → foo A (n+2)
+| mk : Π {n : nat}, fprod₁ A → fprod₂ A n → foo A (n+2)
 with fprod₁ : Type :=
 | mk : foo A 0 → foo A 1 → fprod₁ A
 with fprod₂ : nat → Type :=
-| mk : Π (n : nat), foo A n → foo A (n+1) → fprod₂ A n
+| mk : Π {n : nat}, foo A n → foo A (n+1) → fprod₂ A n
+
+definition real_foo.mk (A : Type)
+                       (n : nat)
+                       (p₁ : prod (foo A 0) (foo A 1))
+                       (p₂ : prod (foo A n) (foo A (n+1)))
+                         : foo A (n+2) :=
+match p₁, p₂ with
+| prod.mk f₁ f₂, prod.mk f₃ f₄ := foo.mk (fprod₁.mk f₁ f₂) (fprod₂.mk f₃ f₄)
+end
 ```
+### Trade-offs
+I don't think it matters much, and the second one is probably easier to implement. However, the first one may be preferable if we expect many nested applications that will unify semantically but not syntactically.
