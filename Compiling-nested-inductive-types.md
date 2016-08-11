@@ -63,3 +63,6 @@ end
 ```
 ### Trade-offs
 I don't think it matters much, and the second one is probably easier to implement. However, the first one may be preferable if we expect many nested applications that will unify semantically but not syntactically.
+
+### Conclusion
+I will implement option #2.
