@@ -121,8 +121,8 @@ When `foo` appears inside a parameter argument, we add _new_ indices for every l
 
 # Pseudocode for the construction itself
 
-Input: a "generalized" inductive declaration (`ginductive_decl`) with at least one nested occurrence
-Output: a `ginductive_decl` with one additional mutually inductive declaration and a least one fewer nested occurrences.
+* Input: a "generalized" inductive declaration (`ginductive_decl`) with at least one nested occurrence
+* Output: a `ginductive_decl` with one additional mutually inductive declaration and a least one fewer nested occurrences.
 
 1. For each inductive declaration, for each introduction rule, if the type of any of the arguments to that introduction include an occurrence of one of the inductive types being defined in either an application of a function that is not an inductive type, or as an _index_ argument to an inductive type, fail. If there is an occurrence `ind _ ... (<foo> _ ... _) ... _` inside a _parameter_ argument of an inductive type, select that occurrence to factor out.
 
@@ -162,4 +162,8 @@ with foo_prod_list :=
 | cons : foo_prod -> foo_prod_list -> foo_prod_list
 ```
 
-In order to define the constructors of the outermost `foo` in terms of the middle one, we need to convert back and forth between `list (prod foo bool)` and `list foo_prod`. In general, we need to unpack _all_ nested applications to get to the inner-most one that is being eliminated. Although I was planning to write these functions in C++, this may be much easier to do in Lean.
+In order to define the constructors of the outermost `foo` in terms of the middle one, we need to convert back and forth between `list (prod foo bool)` and `list foo_prod`. In general, we need to unpack _all_ nested applications to get to the innermost one that is being eliminated. Although I was planning to write these functions in C++, this may be much easier to do in Lean.
+
+### Pseudocode for defining the constructors
+
+1. Traverse the types of the arguments to the introduction rules for the original `foo`. For every argument that contains a selected occurrence, create customized `unpack` and `pack` functions using tactics, and then _define_ the introduction rule for the real `foo` to `unpack` and `pack` those arguments that contain selected occurrences and pass the other arguments through unchanged. We will want to cache these `unpack` and `pack` functions because other constructions will require them as well, such as `cases_on`.
