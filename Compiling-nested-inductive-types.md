@@ -113,3 +113,18 @@ with foo_bar : A → Type.{1} -> Type.{1} :=
 ```
 ### Conclusion
 When `foo` appears inside a parameter argument, we add _new_ indices for every local that appears in the parameter arguments, and keep the old indices completely unconstrained. When `foo` appears inside an index argument, it is an error.
+
+# Pseudocode
+
+Input: a "generalized" inductive declaration (`ginductive_decl`) with at least one nested occurrence
+Output: a `ginductive_decl` with one additional mutually inductive declaration and a least one fewer nested occurrences.
+
+1. For each inductive declaration, for each introduction rule, if the type of any of the arguments to that introduction include an occurrence of one of the inductive types being defined in either an application of a function that is not an inductive type, or as an _index_ argument to an inductive type, fail. If there is an occurrence `ind _ ... (<foo> _ ... _) ... _` inside a _parameter_ argument of an inductive type, select that occurrence to factor out.
+
+2. Find all other occurrences that structurally match the pre-index prefix. We will be extra strict here, and force all parameter arguments of `ind` to be _fixed_ by the selected occurrence, rather than lift that parameter to an index.
+
+3. Add a new `inductive_decl` to the `ginductive_decl` with type `Pi <non-param-locals-in-occurrence>, old_indices -> Type`.
+
+4. Copy the introduction rules for `ind` to the new `inductive_decl`, instantiate the types with the parameters which have all been fixed already, and then abstract the locals.
+
+5. Traverse all other `inductive_decl`s in the `ginductive_decl`, and replace the selected occurrences of `ind _ ... (<foo> _ ... _) ... _` with `foo.ind <locals> <original_indices>`.
