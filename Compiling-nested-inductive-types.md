@@ -1,4 +1,4 @@
-## Dealing with multiple nested applications of the same inductive type
+# Dealing with multiple nested applications of the same inductive type
 
 Consider the following inductive type declaration:
 ```Lean
@@ -66,3 +66,50 @@ I don't think it matters much, and the second one is probably easier to implemen
 
 ### Conclusion
 I will implement option #2.
+
+# Dealing with indices
+### Example 1: `foo` occurs inside a parameter argument to another inductive type.
+Consider the following inductive declaration:
+```Lean
+inductive foo (A : Type) : ℕ → Type :=
+| mk : Π (n : nat), vector (foo A n) (n+1) → foo A (n+2)
+```
+The inductive type `vector` already has one index, and abstracting the local `<n>` adds an additional index. The fact that `<n>` appears in the position of `vector`'s index is irrelevant, and the two indices of the copied `vector` type are "uncoupled":
+
+```Lean
+inductive foo : ℕ → Type :=
+| mk : Π (n : ℕ), fvector n (n+1) → foo (n+2)
+with fvector : nat → nat → Type :=
+| vnil  : Π (n₁ : ℕ), fvector n₁ 0
+| vcons : Π (n₁ : ℕ) (n₂ : ℕ), foo n₁ → fvector n₁ n₂ → fvector n₁ (n₂+1)
+
+definition fvector_to_vector : Π (n₁ n₂ : ℕ), fvector n₁ n₂ → vector (foo n₁) n₂
+| n₁    0     (fvector.vnil n₁)         := @vector.vnil (foo n₁)
+| n₁    (k+1) (fvector.vcons n₁ k f v)  := @vector.vcons (foo n₁) f k (fvector_to_vector n₁ k v)
+```
+### Example 2: `foo` occurs inside an index argument to another inductive type
+Consider the following inductive declarations:
+```Lean
+inductive bar : Type → Type :=
+| mk : bar ℕ
+
+inductive foo (A : Type.{1}) : A → Type.{1} :=
+| mk : Π (a : A), bar (foo A a) → foo A a
+```
+Note that `(foo A a)` is an index argument to `bar`. I do not see any reasonable way to handle this case. Suppose we try the following:
+
+```Lean
+inductive foo (A : Type.{1}) : A → Type.{1} :=
+| mk : Π (a : A), foo_bar A a → foo A a
+with foo_bar : A → Type.{1} :=
+| mk : Π (a : A), foo_bar A ℕ -- does not type-check
+```
+This does not type-check, because we no longer have the arbitrary `Type` index. On the other hand, if we keep both indices, we have nothing reasonable to pass for the second index:
+```Lean
+inductive foo (A : Type.{1}) : A → Type.{1} :=
+| mk : Π (a : A), foo_bar A a _ → foo A a       -- We have nothing reasonable to put for the _
+with foo_bar : A → Type.{1} -> Type.{1} :=
+| mk : Π (a : A), foo_bar A a ℕ
+```
+### Conclusion
+When `foo` appears inside a parameter argument, we add _new_ indices for every local that appears in the parameter arguments, and keep the old indices completely unconstrained. When `foo` appears inside an index argument, it is an error.
