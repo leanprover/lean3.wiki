@@ -26,7 +26,8 @@ foo_prod.mk : Π (n₁ n₂ : ℕ), foo A n₁ → foo A n₂ → foo_prod n₁ 
 We can then search for other occurrences in the declaration of `foo` that match the pattern `prod (foo A ?M1) (foo A ?M2)`. The second occurrence matches this and so can be captured by `foo_prod` as well. The resulting mutually inductive type is as follows:
 
 ```Lean
-inductive foo (A : Type) : nat → Type :=
+mutual_inductive foo, fprod (A : Type)
+with foo : nat → Type :=
 | mk : Π {n : nat}, fprod A 0 1 → fprod A n (n+1) → foo A (n+2)
 with fprod : nat → nat → Type :=
 | mk : Π {n₁ n₂}, foo A n₁ → foo A n₂ → fprod A n₁ n₂
@@ -45,7 +46,8 @@ end
 
 The other option is to only generalize as much as is necessary to process each nested application in sequence. For `prod (foo A 0) (foo A 1)`, we do not need our new inductive type to have any indices. However, since it does not syntactically match `prod (foo A <n>) (foo A (<n> + 1))` (up to locals-renaming), we need to create a second copy of `prod` as well, and this second copy must take `<n>` as an index. Here is the result:
 ```Lean
-inductive foo (A : Type) : nat → Type :=
+mutual_inductive foo, fprod₁, fprod₂ (A : Type)
+with foo : nat → Type :=
 | mk : Π {n : nat}, fprod₁ A → fprod₂ A n → foo A (n+2)
 with fprod₁ : Type :=
 | mk : foo A 0 → foo A 1 → fprod₁ A
@@ -77,7 +79,8 @@ inductive foo (A : Type) : ℕ → Type :=
 The inductive type `vector` already has one index, and abstracting the local `<n>` adds an additional index. The fact that `<n>` appears in the position of `vector`'s index is irrelevant, and the two indices of the copied `vector` type are "uncoupled":
 
 ```Lean
-inductive foo : ℕ → Type :=
+mutual_inductive foo, fvector
+with foo : ℕ → Type :=
 | mk : Π (n : ℕ), fvector n (n+1) → foo (n+2)
 with fvector : nat → nat → Type :=
 | vnil  : Π (n₁ : ℕ), fvector n₁ 0
@@ -99,14 +102,16 @@ inductive foo (A : Type.{1}) : A → Type.{1} :=
 Note that `(foo A a)` is an index argument to `bar`. I do not see any reasonable way to handle this case. Suppose we try the following:
 
 ```Lean
-inductive foo (A : Type.{1}) : A → Type.{1} :=
+mutual_inductive foo, foo_bar (A : Type.{1})
+with foo: A → Type.{1} :=
 | mk : Π (a : A), foo_bar A a → foo A a
 with foo_bar : A → Type.{1} :=
 | mk : Π (a : A), foo_bar A ℕ -- does not type-check
 ```
 This does not type-check, because we no longer have the arbitrary `Type` index. On the other hand, if we keep both indices, we have nothing reasonable to pass for the second index:
 ```Lean
-inductive foo (A : Type.{1}) : A → Type.{1} :=
+mutual_inductive foo, foo_bar (A : Type.{1}) 
+with foo : A → Type.{1} :=
 | mk : Π (a : A), foo_bar A a _ → foo A a       -- We have nothing reasonable to put for the _
 with foo_bar : A → Type.{1} -> Type.{1} :=
 | mk : Π (a : A), foo_bar A a ℕ
@@ -114,7 +119,7 @@ with foo_bar : A → Type.{1} -> Type.{1} :=
 ### Conclusion
 When `foo` appears inside a parameter argument, we add _new_ indices for every local that appears in the parameter arguments, and keep the old indices completely unconstrained. When `foo` appears inside an index argument, it is an error.
 
-# Pseudocode
+# Pseudocode for the construction itself
 
 Input: a "generalized" inductive declaration (`ginductive_decl`) with at least one nested occurrence
 Output: a `ginductive_decl` with one additional mutually inductive declaration and a least one fewer nested occurrences.
@@ -128,3 +133,33 @@ Output: a `ginductive_decl` with one additional mutually inductive declaration a
 4. Copy the introduction rules for `ind` to the new `inductive_decl`, instantiate the types with the parameters which have all been fixed already, and then abstract the locals.
 
 5. Traverse all other `inductive_decl`s in the `ginductive_decl`, and replace the selected occurrences of `ind _ ... (<foo> _ ... _) ... _` with `foo.ind <locals> <original_indices>`.
+
+# Dealing with iterated nesting
+
+Suppose we have
+```Lean
+inductive foo :=
+| mk : list (prod foo bool) -> foo
+```
+
+The first un-nesting gives:
+```Lean
+mutual_inductive foo, foo_prod
+with foo :=
+| mk : list foo_prod -> foo
+with foo_prod :=
+| mk : foo -> bool -> foo_prod
+```
+and the second gives:
+```Lean
+mutual_inductive foo, foo_prod, foo_prod_list
+with foo :=
+| mk : foo_prod_list -> foo
+with foo_prod :=
+| mk : foo -> bool -> foo_prod
+with foo_prod_list :=
+| nil : foo_prod_list
+| cons : foo_prod -> foo_prod_list -> foo_prod_list
+```
+
+In order to define the constructors of the outermost `foo` in terms of the middle one, we need to convert back and forth between `list (prod foo bool)` and `list foo_prod`. In general, we need to unpack _all_ nested applications to get to the inner-most one that is being eliminated. Although I was planning to write these functions in C++, this may be much easier to do in Lean.
