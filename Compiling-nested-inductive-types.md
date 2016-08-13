@@ -167,3 +167,53 @@ In order to define the constructors of the outermost `foo` in terms of the middl
 ### Pseudocode for defining the constructors
 
 1. Traverse the types of the arguments to the introduction rules for the original `foo`. For every argument that contains a selected occurrence, create customized `unpack` and `pack` functions using tactics, and then _define_ the introduction rule for the real `foo` to `unpack` and `pack` those arguments that contain selected occurrences and pass the other arguments through unchanged. We will want to cache these `unpack` and `pack` functions because other constructions will require them as well, such as `cases_on`.
+
+# Generating the cases_on
+
+Let's consider a simple example to start:
+```Lean
+inductive foo :=
+| mk : list foo -> foo
+```
+This yields the following boilerplate:
+```Lean
+inductive foo₁ :=
+| mk : foo_list → foo₁
+with foo_list :=
+| nil : foo_list
+| cons : foo₁ → foo_list → foo_list
+
+definition foo := foo₁
+
+definition pack_foo_list : list foo → foo_list
+| []     := foo_list.nil
+| (list.cons x xs) := foo_list.cons x (pack_foo_list xs)
+
+definition unpack_foo_list : foo_list → list foo
+| foo_list.nil     := []
+| (foo_list.cons x xs) := list.cons x (unpack_foo_list xs)
+
+definition foo.mk (xs : list foo) : foo := foo₁.mk (pack_foo_list xs)
+
+lemma foo_list_pack_unpack (ys : foo_list) : pack_foo_list (unpack_foo_list ys) = ys := sorry
+lemma foo_list_unpack_pack (xs : list foo) : unpack_foo_list (pack_foo_list xs) = xs := sorry
+```
+The `cases_on` is complicated by the fact that we need to rewrite with our `pack_unpack` lemma in order to make it type-correct:
+```Lean
+lemma foo.cases_on
+                        (C : foo → Type)
+                        (f : foo)
+                        (mp : Π (xs : list foo), C (foo.mk xs))
+                          : C f :=
+@foo₁.cases_on C
+               f
+               (λ (ys : foo_list),
+                   eq.rec_on (foo_list_pack_unpack ys) (mp (unpack_foo_list ys)))
+```
+As a result, `foo.cases_on` will not compute unless `foo_list_pack_unpack ys` is a proof of `ys = ys` instead of its stated type `pack_foo_list (unpack_foo_list ys) = ys`, and this will only hold definitionally when `ys` is fully concrete. Thus the desired computational property of the `cases_on` does not hold in general:
+```Lean
+lemma foo.mk.cases_on_spec (C : foo → Type)
+                           (mp : Π (xs : list foo), C (foo.mk xs))
+                           (xs : list foo)
+      : foo.cases_on C (foo.mk xs) mp = mp xs :=
+```
