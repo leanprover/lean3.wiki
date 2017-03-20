@@ -1,4 +1,10 @@
-Here we list some suggestions / possible features for Lean's simplifier. 
+Problems with the current _classical_ approach to the simplifier:
+
+* It does not support reduction: rewrite rules need to match syntactically, definitional equality is not used.
+
+* If we want to use a fully unbundled approach, a la `is_commutative` a rule like `is_commutative t op ==> op a b = ...` can not match, as there is no head constant.
+
+Here is a list of _classical_ extensions to the simplifier, i.e. assuming a Isabelle like simplifier.
 
 * Add pre- and/or post-processing methods to the simpset (called `simproc` in Isabelle). The idea is to install methods which are called when the current term matches certain patterns (see the section about Isabelle's simplifier for applications)
 
