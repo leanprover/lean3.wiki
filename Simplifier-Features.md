@@ -51,6 +51,14 @@ The simplifier is also parameterized by `looper`s and `solver`s, they are not ex
 
 ## Splitter
 
-Split up `if` and `case` (i.e. `match`) statements. The splitter is parameterized by rules like `C (if p then a else b) <-> (p -> C a) /\ (~ p -> C b)`. Then it will replace an occurrences of `if _ then _ else _` by its logical representation. The hope is that with the additional hypothesis `C` can be rewritten in both cases, and that `C a` and `C b` can be further reduced.
+Split up `if` and `case` (i.e. `match`) statements. The splitter is parameterized by rules like
 
-This is not restricted to constructs like `if`, another possible rule is `C (a - b) <-> (a <= b --> C 0) /\ (forall c > 0, b = a + c --> C c)` where `a` and `b` are natural numbers.
+    C (if p then a else b) <-> (p -> C a) /\ (~ p -> C b).
+
+Then it will replace an occurrences of `if _ then _ else _` by its logical representation. The hope is that with the additional hypothesis `C` can be rewritten in both cases, and that `C a` and `C b` can be further reduced.
+
+This is not restricted to constructs like `if`, another possible rule is
+
+    C (a - b) <-> (a <= b --> C 0) /\ (forall c > 0, b = a + c --> C c)
+
+where `a` and `b` are natural numbers.
