@@ -14,8 +14,6 @@ Here we list some suggestions / possible features for Lean's simplifier.
 
 Simprocs in Isabelle's simplifer are activated when the current term matches certain pattern. But the pattern can be very generic `?x : ?t`.
 
-The simplifier is also parameterized by `looper`s and `solver`s, they are not explaind here.
-
 ## Simpprocs
 
 * `NO_MATCH(x, t)`
@@ -62,3 +60,13 @@ This is not restricted to constructs like `if`, another possible rule is
     C (a - b) <-> (a <= b --> C 0) /\ (forall c > 0, b = a + c --> C c)
 
 where `a` and `b` are natural numbers.
+
+## Solver
+
+A plugin tactic, which is called to simplify a subgoal after simplification, or for the premises of a congruence rule. In the later case, the solver is the actual tactic instantiating the meta-variable on the right-hand side of the congruence rules premises.
+
+## Looper
+
+A plugin tactic, which is called if the solver fails. It is the one responsible for splitting.
+
+
