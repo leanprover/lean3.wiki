@@ -2,7 +2,7 @@ Here we list some suggestions / possible features for Lean's simplifier.
 
 * Add pre- and/or post-processing methods to the simpset (called `simproc` in Isabelle). The idea is to install methods which are called when the current term matches certain patterns (see the section about Isabelle's simplifier for applications)
 
-* Support the `auto_param` in the simplifier. Applications: (1) solve assumption in conditional rewrite rules, and (2) synthesize parts of the right-hand side.
+* Support the `auto_param` in the simplifier. Applications: (1) solve assumption in conditional rewrite rules, and (2) synthesize parts of the right-hand side. I guess this is already possible as the core methods already provide a plug-in method to solve conditional rewrite rules.
 
 * Preprocess hypothesis (either provided by the user, or by congruence rules) Isabelle's simplifier rewrites hypothesis and then adds them to the simpset. For congruence rules there is a special implication `H =simp=> G` which forces the simplifier to rewrite `H` before adding it to the context.
 
