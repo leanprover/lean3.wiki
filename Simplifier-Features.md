@@ -4,6 +4,8 @@ Problems with the current _classical_ approach to the simplifier:
 
 * If we want to use a fully unbundled approach, a la `is_commutative` a rule like `is_commutative t op ==> op a b = ...` can not match, as there is no head constant.
 
+Generally it would be nice to have equivalence classes of constants. For example `list.nil` would be in the equivalence class `list.nil`, `0`, `bot`, `emptyc`. `0` for an additive monoid with `list.append`, `bot` with regard to the prefix order, `emptyc` for `insert` and `union`, etc...
+
 Here is a list of _classical_ extensions to the simplifier, i.e. assuming a Isabelle like simplifier.
 
 * Add pre- and/or post-processing methods to the simpset (called `simproc` in Isabelle). The idea is to install methods which are called when the current term matches certain patterns (see the section about Isabelle's simplifier for applications)
