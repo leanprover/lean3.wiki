@@ -4,7 +4,9 @@ Problems with the current _classical_ approach to the simplifier:
 
 * If we want to use a fully unbundled approach, a la `is_commutative` a rule like `is_commutative t op ==> op a b = ...` can not match, as there is no head constant.
 
-Generally it would be nice to have equivalence classes of constants. For example `list.nil` would be in the equivalence class `list.nil`, `0`, `bot`, `emptyc`. `0` for an additive monoid with `list.append`, `bot` with regard to the prefix order, `emptyc` for `insert` and `union`, etc...
+* Generally it would be nice to have equivalence classes of constants. For example `list.nil` would be in the equivalence class `list.nil`, `0`, `bot`, `emptyc`. `0` for an additive monoid with `list.append`, `bot` with regard to the prefix order, `emptyc` for `insert` and `union`, etc...
+
+* It may be interesting to support matching module symmetry, A, and AC. Examples: `~ 0 = 1` would be nice to have symmetry on `=`. etc...
 
 Here is a list of _classical_ extensions to the simplifier, i.e. assuming a Isabelle like simplifier.
 
