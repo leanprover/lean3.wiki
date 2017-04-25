@@ -153,7 +153,7 @@ class is_comm_semigroup (α : Type u) (op : α -> α -> α) extends is_semigroup
 That is, we use the operations to index the type classes too.
 
 We are already using two unbundled type classes with some success
-https://github.com/leanprover/lean/blob/master/library/init/algebra/ac.lean#L10-L14
+https://github.com/leanprover/lean/blob/master/library/init/algebra/classes.lean#L10-L14
 They are used by `theory_ac.cpp`.
 They are very convenient to use. Check the tests at `tests/lean/run`. The AC support in the congruence closure module works for `+`, `*`, `union`, `intersection`, etc. We just defined the instances and the automation works.
 We want to continue this approach in the SMT module, and use it in the arithmetic/algebraic normalizer. The goal is to delete all the little lemmas we have in the algebraic hierarchy, and keep only the ones we need for the automation.
